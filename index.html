@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عزام الفقير | تطوير تطبيقات الجوال والويب</title>
+<meta name="description" content="Azzam AlFaqeer, Flutter and Node.js developer. Mobile apps and web systems for companies, in Arabic and English.">
+<style>
+:root{--bg:#0b1020;--bg2:#121a33;--card:#141c38;--line:#25305a;--ink:#eef1ff;--mut:#9aa6cf;--acc:#5eead4;--acc2:#7c9cff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 85% -5%,rgba(124,156,255,.25),transparent),radial-gradient(500px 400px at 5% 30%,rgba(94,234,212,.12),transparent);pointer-events:none;z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:rgba(11,16,32,.75);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:700;letter-spacing:.2px}
+.links{display:flex;gap:18px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--acc)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px;min-height:36px}
+.lang:hover{border-color:var(--acc)}
+.hero{padding:72px 20px 56px;display:grid;gap:36px;grid-template-columns:1.2fr .8fr;align-items:center}
+.tag{display:inline-block;color:var(--acc);border:1px solid rgba(94,234,212,.4);border-radius:999px;padding:3px 14px;font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.2;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;margin:20px 0 28px;max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:12px;font-weight:700;min-height:46px;display:inline-flex;align-items:center;transition:transform .2s,box-shadow .2s}
+.btn.p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#06101f}
+.btn.s{border:1px solid var(--line);background:var(--card)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(94,234,212,.15)}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:3px 12px;border-radius:8px;direction:ltr}
+.phones{position:relative;height:420px}
+.ph{position:absolute;width:190px;border-radius:26px;border:6px solid #1c2548;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#000;animation:float 6s ease-in-out infinite}
+.ph img{display:block;width:100%}
+.ph.a{left:6%;top:30px}.ph.b{left:40%;top:0;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-14px)}}
+section{padding:56px 0}
+h2{font-size:30px;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px;max-width:640px}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-4px)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));margin-bottom:14px;display:grid;place-items:center;color:#06101f;font-weight:800}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:28px;margin-bottom:20px}
+.proj:nth-child(even) .shots{order:2}
+.shots{display:flex;gap:12px;justify-content:center}
+.shots img{width:44%;max-width:190px;border-radius:16px;border:1px solid var(--line)}
+.shots img.wide{width:100%;max-width:none;border-radius:12px}
+.proj h3{font-size:24px}
+.proj .k{color:var(--acc);font-size:13px;margin-bottom:6px}
+.proj ul{padding-inline-start:20px;color:var(--mut);margin:12px 0}
+.proj a.gh{color:var(--acc);font-weight:700}
+.note{color:var(--mut);font-size:14px;margin-top:8px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(4,1fr);counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:block;color:var(--acc);font-size:28px;font-weight:800}
+.contact{background:linear-gradient(135deg,#17224a,#10303a);border:1px solid var(--line);border-radius:24px;padding:40px;text-align:center}
+.contact .btns{justify-content:center;margin-top:20px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+footer{padding:28px 0;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+[data-l]{display:none}
+html[lang=ar] [data-l=ar],html[lang=en] [data-l=en]{display:revert}
+html[lang=en] body{font-family:"Inter","Segoe UI",system-ui,sans-serif}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.phones{height:380px;order:-1}.grid3,.steps{grid-template-columns:1fr}.proj{grid-template-columns:1fr}.proj:nth-child(even) .shots{order:0}.links{display:none}.ph{width:160px}.ph.a{left:calc(50% - 170px)}.ph.b{left:calc(50% - 10px)}}
+@media(prefers-reduced-motion:reduce){.ph{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top"><span data-l="ar">عزام الفقير</span><span data-l="en">Azzam AlFaqeer</span></a>
+<div class="links"><a href="#services"><span data-l="ar">الخدمات</span><span data-l="en">Services</span></a><a href="#work"><span data-l="ar">الأعمال</span><span data-l="en">Work</span></a><a href="#process"><span data-l="ar">طريقة العمل</span><span data-l="en">Process</span></a><a href="#contact"><span data-l="ar">تواصل</span><span data-l="en">Contact</span></a></div>
+<button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+</div></nav>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<span class="tag"><span data-l="ar">الرياض، المملكة العربية السعودية</span><span data-l="en">Riyadh, Saudi Arabia</span></span>
+<h1><span data-l="ar">أبني <span>تطبيقات جوال وأنظمة ويب</span> لشركتك</span><span data-l="en">I build <span>mobile apps and web systems</span> for your company</span></h1>
+<p class="lead"><span data-l="ar">أنا عزام الفقير، مطوّر Flutter وNode.js. أصمّم وأبني تطبيقات بواجهة عربية كاملة، مع خادم وقاعدة بيانات واختبارات، وأسلّمها جاهزة للتشغيل.</span><span data-l="en">I am Azzam AlFaqeer, a Flutter and Node.js developer. I design and build apps with a full Arabic interface, a backend, a database and tests, and hand them over ready to run.</span></p>
+<div class="btns"><a class="btn p" href="#contact"><span data-l="ar">ابدأ مشروعك</span><span data-l="en">Start a project</span></a><a class="btn s" href="#work"><span data-l="ar">شاهد الأعمال</span><span data-l="en">See my work</span></a></div>
+<div class="stack"><span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">Python</span><span class="chip">GitHub Actions</span></div>
+</div>
+<div class="phones" aria-hidden="true"><div class="ph a"><img src="img/stockflow-1.jpg" alt=""></div><div class="ph b"><img src="img/fatoora-2.jpg" alt=""></div></div>
+</div>
+
+<section id="services"><div class="wrap">
+<h2 class="rv"><span data-l="ar">ماذا أقدّم</span><span data-l="en">What I offer</span></h2>
+<p class="sub rv"><span data-l="ar">تطوير مخصّص للشركات: من الفكرة إلى تطبيق يعمل على الجوال والويب.</span><span data-l="en">Custom development for companies, from the idea to an app that runs on mobile and web.</span></p>
+<div class="grid3">
+<div class="card rv"><div class="ico">1</div><h3><span data-l="ar">تطبيقات الجوال</span><span data-l="en">Mobile apps</span></h3><p><span data-l="ar">تطبيقات Flutter لأندرويد، بواجهة عربية من اليمين لليسار، وفاتح وداكن.</span><span data-l="en">Flutter apps for Android, with right-to-left Arabic, light and dark themes.</span></p></div>
+<div class="card rv"><div class="ico">2</div><h3><span data-l="ar">أنظمة الويب وAPI</span><span data-l="en">Web systems and APIs</span></h3><p><span data-l="ar">خوادم Node.js وقواعد بيانات PostgreSQL وSQL Server، مع صلاحيات المستخدمين وتقارير.</span><span data-l="en">Node.js servers with PostgreSQL or SQL Server, user roles and reports.</span></p></div>
+<div class="card rv"><div class="ico">3</div><h3><span data-l="ar">أنظمة أعمال</span><span data-l="en">Business tools</span></h3><p><span data-l="ar">المخزون، الفواتير وضريبة القيمة المضافة، ولوحات المتابعة، وتصدير CSV.</span><span data-l="en">Inventory, invoices with VAT, dashboards and CSV export.</span></p></div>
+</div></div></section>
+
+<section id="work"><div class="wrap">
+<h2 class="rv"><span data-l="ar">أعمال حقيقية</span><span data-l="en">Real work</span></h2>
+<p class="sub rv"><span data-l="ar">أربعة مشاريع مفتوحة المصدر على GitHub، وكلها بيانات تجريبية وهمية. اللقطات من نسخ تجريبية وليست من عملاء.</span><span data-l="en">Four open projects on GitHub, all with synthetic demo data. Screenshots come from demo builds, not from clients.</span></p>
+
+<article class="card proj rv"><div class="shots"><img src="img/stockflow-1.jpg" alt="StockFlow dashboard"><img src="img/stockflow-2.jpg" alt="StockFlow products"></div>
+<div><div class="k">Flutter · Node.js · SQL Server</div><h3>StockFlow</h3>
+<ul data-l="ar"><li>نظام مخزون: منتجات وتصنيفات وحد إعادة الطلب.</li><li>حركات مخزون بسبب وسجل تدقيق، وثلاث صلاحيات للمستخدمين.</li><li>تقارير تقييم المخزون مع تصدير CSV.</li></ul>
+<ul data-l="en"><li>Inventory system with categories and reorder levels.</li><li>Stock movements with reasons, an audit trail and three user roles.</li><li>Valuation and movement reports with CSV export.</li></ul>
+<a class="gh" href="https://github.com/AzzamAlFaqeer/stockflow">GitHub ↗</a></div></article>
+
+<article class="card proj rv"><div class="shots"><img src="img/fatoora-1.jpg" alt="Fatoora Scan history"><img src="img/fatoora-2.jpg" alt="Fatoora Scan summary"></div>
+<div><div class="k">Flutter · Android · Arabic OCR</div><h3><span data-l="ar">فاتورة سكان</span><span data-l="en">Fatoora Scan</span></h3>
+<ul data-l="ar"><li>يقرأ الفواتير بالعربية والإنجليزية من صورة: التاجر والتاريخ والبنود والضريبة 15% والإجمالي.</li><li>يصنّف المصروف، ويحفظ صورة الفاتورة، ويعرض ملخصًا شهريًا ويصدّر CSV.</li><li>يعمل بالكامل على الجوال بدون خادم أو حساب.</li></ul>
+<ul data-l="en"><li>Reads Arabic and English receipts from a photo: merchant, date, items, 15% VAT and total.</li><li>Suggests a category, keeps the receipt photo, shows a monthly summary and exports CSV.</li><li>Runs fully on the phone, with no server or account.</li></ul>
+<a class="gh" href="https://github.com/AzzamAlFaqeer/fatoora-scan">GitHub ↗</a></div></article>
+
+<article class="card proj rv"><div class="shots"><img src="img/researcher-2.jpg" alt="Researcher assistant results"></div>
+<div><div class="k">Python · Tesseract OCR · Flutter</div><h3><span data-l="ar">مساعد توثيق الباحث</span><span data-l="en">Researcher Citation Assistant</span></h3>
+<ul data-l="ar"><li>ترفع PDF وتسأل، فيرجع اقتباسات حرفية مع رقم الصفحة والفقرة.</li><li>مرجع بصيغة APA من بيانات الملف، وشرح آلي موسوم بوضوح.</li><li>يدعم PDF الممسوح ضوئيًا، ويعمل بدون إنترنت.</li></ul>
+<ul data-l="en"><li>Upload a PDF and ask a question to get verbatim quotes with page and paragraph.</li><li>APA reference built from file metadata, plus a clearly labeled machine explanation.</li><li>Handles scanned PDFs and runs offline.</li></ul>
+<a class="gh" href="https://github.com/AzzamAlFaqeer/researcher-citation-assistant">GitHub ↗</a></div></article>
+
+<article class="card proj rv"><div class="shots"><img src="img/lifedrop-1.jpg" alt="LifeDrop onboarding"><img src="img/lifedrop-2.jpg" alt="LifeDrop profile"></div>
+<div><div class="k">Flutter · Node.js · PostgreSQL</div><h3><span data-l="ar">قطرة حياة</span><span data-l="en">LifeDrop</span></h3>
+<ul data-l="ar"><li>تطبيق تطوعي غير ربحي يربط طالبي التبرع بالدم بالمتبرعين.</li><li>المتبرع يتحكم في توفره وخصوصيته، والتواصل داخل التطبيق بموافقته.</li><li>اختبارات API آلية وCI على GitHub، والمشروع تحت التطوير.</li></ul>
+<ul data-l="en"><li>Non-profit community app linking blood-donation seekers with donors.</li><li>Donors control availability and privacy, and contact happens in-app with consent.</li><li>Automated API tests and CI on GitHub. The project is under active development.</li></ul>
+<a class="gh" href="https://github.com/AzzamAlFaqeer/lifedrop">GitHub ↗</a></div></article>
+</div></section>
+
+<section id="process"><div class="wrap">
+<h2 class="rv"><span data-l="ar">طريقة العمل</span><span data-l="en">How I work</span></h2>
+<p class="sub rv"><span data-l="ar">خطوات واضحة، وتتفق معي على النطاق والسعر قبل أي بداية.</span><span data-l="en">Clear steps. We agree scope and price before I start.</span></p>
+<div class="steps">
+<div class="card rv"><h3><span data-l="ar">نتحدث</span><span data-l="en">We talk</span></h3><p><span data-l="ar">تشرح لي احتياج شركتك.</span><span data-l="en">You describe what your company needs.</span></p></div>
+<div class="card rv"><h3><span data-l="ar">نتفق</span><span data-l="en">We agree</span></h3><p><span data-l="ar">نطاق مكتوب وسعر ومدة.</span><span data-l="en">A written scope, price and timeline.</span></p></div>
+<div class="card rv"><h3><span data-l="ar">أبني</span><span data-l="en">I build</span></h3><p><span data-l="ar">نسخ تجريبية تراجعها أثناء العمل.</span><span data-l="en">Demo builds you review along the way.</span></p></div>
+<div class="card rv"><h3><span data-l="ar">أسلّم</span><span data-l="en">I deliver</span></h3><p><span data-l="ar">كود واختبارات ودليل تشغيل.</span><span data-l="en">Code, tests and a run guide.</span></p></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap"><div class="contact rv">
+<h2><span data-l="ar">عندك مشروع؟</span><span data-l="en">Have a project?</span></h2>
+<p class="sub" style="margin-inline:auto"><span data-l="ar">راسلني بوصف مختصر لما تحتاجه، وأرد عليك.</span><span data-l="en">Send a short description of what you need and I will reply.</span></p>
+<p><a class="ltr" href="tel:+966561279370">+966 56 127 9370</a><br><a class="ltr" href="mailto:eng.azzam0@gmail.com">eng.azzam0@gmail.com</a></p>
+<div class="btns"><a class="btn p" href="https://wa.me/966561279370"><span data-l="ar">واتساب</span><span data-l="en">WhatsApp</span></a><a class="btn s" href="mailto:eng.azzam0@gmail.com"><span data-l="ar">بريد إلكتروني</span><span data-l="en">Email</span></a><a class="btn s" href="https://github.com/AzzamAlFaqeer">GitHub</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 <span data-l="ar">عزام الفقير</span><span data-l="en">Azzam AlFaqeer</span></div></footer>
+<script>
+(function(){
+var h=document.documentElement,b=document.getElementById('lang');
+function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('l',l)}catch(e){}}
+var s=null;try{s=localStorage.getItem('l')}catch(e){}
+set(location.search.indexOf('en')>-1?'en':(s||'ar'));
+b.addEventListener('click',function(){set(h.lang==='ar'?'en':'ar')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(e){if(location.search.indexOf('static')>-1)e.classList.add('in');else io.observe(e)});
+})();
+</script>
+</body>
+</html>
